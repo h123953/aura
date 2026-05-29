@@ -1,0 +1,1108 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AURA Perfume Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+  scroll-behavior: smooth;
+}
+
+
+body {
+  background: #0b0b12;
+  color: #f4f4f6;
+}
+ 
+.banner {
+  
+  
+  background: linear-gradient(135deg, #111111, #252525); 
+  color: #ffffff; 
+  padding: 20px 30px;
+  
+  
+  font-family: 'Amiri', serif;
+  font-size: 26px; 
+  font-style: italic; 
+  text-align: center;
+  
+
+  max-width: 85%;
+  margin: 35px auto;
+  border-radius: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  
+  
+  animation: elegantPulse 3s infinite ease-in-out;
+}
+
+@keyframes elegantPulse {
+  0% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.015); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.95; }
+}
+
+
+header {
+  position: sticky;
+  top: 15px; 
+  margin: 0 20px;
+  background: rgba(255, 255, 255, 0.03); 
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08); 
+  padding: 15px 30px;
+  border-radius: 24px; 
+  z-index: 1000;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #ffffff 0%, #cccccc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.05); 
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+
+.nav-links a:hover {
+  background: #e0e0e0; 
+  color: #111111;
+  transform: translateY(-2px);
+}
+
+/* Effet au clic */
+.nav-links a:active {
+  background: #cccccc; 
+}
+
+
+.category-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.category-buttons button {
+  padding: 14px 28px;
+  border: 1px solid rgba(255,255,255,0.1);
+  
+  border-radius: 25px 5px 25px 5px; 
+  background: linear-gradient(135deg, #1b1b3a, #0f0f26);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.category-buttons button:hover {
+  
+  border-radius: 5px 25px 5px 25px;
+  background: linear-gradient(135deg, #9d00ff, #ff4fd8);
+  box-shadow: 0 0 20px rgba(157, 0, 255, 0.4);
+  transform: scale(1.08) translateY(-2px);
+}
+
+
+.card button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #111111;
+  border-radius: 12px;
+  background: #ffffff; 
+  color: #111111; 
+  font-size: 17px;
+  font-weight: bold; 
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.card button:hover {
+  background: #111111; 
+  color: #ffffff; 
+  transform: translateY(-2px); 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+}
+
+
+
+.submit-btn {
+  background: linear-gradient(135deg, #9d00ff, #ff4fd8);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 30px 0px 30px 30px; /* Look asymétrique moderne */
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  border-radius: 0px 30px 30px 30px;
+  box-shadow: 0 5px 15px rgba(255, 79, 216, 0.4);
+}
+
+
+.hero {
+  padding: 60px 20px; /* Taille minimisée */
+  text-align: center;
+  
+ 
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), 
+              url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=1400&auto=format&fit=crop');
+  
+  background-size: cover;
+  background-position: center;
+  color: white;
+
+ 
+  max-width: 95%; 
+  margin: 20px auto; 
+  border-radius: 24px; 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+}
+
+.hero h1 {
+  font-size: 42px; 
+  margin-bottom: 15px;
+  color: #ffffff; 
+  font-family: 'Playfair Display', serif; 
+  letter-spacing: 2px;
+}
+
+.hero p {
+  font-size: 18px; 
+  max-width: 700px;
+  margin: 8px auto;
+  color: #ffffff; 
+  font-weight: 300;
+  line-height: 1.6;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2); 
+}
+
+
+.banner {
+  background: linear-gradient(135deg, #111111, #333333); 
+  color: #ffffff; 
+  padding: 25px 20px; 
+  font-size: 24px; /
+  font-weight: bold;
+  text-align: center;
+  
+ 
+  max-width: 90%; 
+  margin: 30px auto; 
+  border-radius: 50px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); 
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  
+  /* Animation plus douce */
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.02); } 
+}
+.section-title {
+  text-align: center;
+  font-size: 38px;
+  margin: 60px 0 30px;
+  background: linear-gradient(to right, #fff, #ff4fd8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  padding: 20px;
+}
+
+
+.cart {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  
+  background: linear-gradient(135deg, #111111 0%, #2a2a2a 100%);
+  color: white;
+  padding: 18px;
+  border-radius: 20px;
+  width: 320px;
+  z-index: 999;
+  box-shadow: 0 10px 25px rgba(0,0,0,.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cart h2 {
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.cart-items {
+  max-height: 200px;
+  overflow: auto;
+  margin-bottom: 10px;
+}
+
+
+.cart button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #ffffff; 
+  color: #111111; 
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.cart button:hover {
+  background: #dddddd; /* Gris clair au survol */
+  transform: scale(1.02);
+}
+.card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 79, 216, 0.3);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+
+.card img {
+  width: 200px;         
+  height: 280px;        
+  object-fit: cover;    
+  margin: 20px auto 10px; 
+  display: block;      
+  
+  
+  border-radius: 50% / 40%; 
+  
+ 
+  border: 1px solid #eeeeee; 
+  transition: transform 0.4s ease;
+}
+
+
+.card:hover img {
+  transform: scale(1.03);
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffffff; /* PRIX EN BLANC */
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #888888; 
+  font-size: 17px;
+  margin-right: 10px;
+}
+
+.discount {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ff3b30;
+  padding: 6px 14px;
+  border-radius: 20px 4px 20px 20px; 
+  font-size: 13px;
+  font-weight: bold;
+}
+
+
+.cart {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: rgba(15, 15, 26, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 24px;
+  width: 320px;
+  z-index: 999;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.cart button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 16px;
+  background: #ffcc00;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.cart button:hover {
+  transform: scale(1.02);
+  background: #ffe066;
+}
+
+/* Sections formulaires */
+.form-section {
+  padding: 60px 20px;
+  background: #11111f;
+  margin-top: 50px;
+  border-radius: 30px;
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.form-section h2 {
+  text-align: center;
+  margin-bottom: 35px;
+  font-size: 32px;
+  color: #ff4fd8;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 16px;
+  margin: 12px 0;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.02);
+  color: white;
+  border-radius: 14px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #ff4fd8;
+  background: rgba(255,255,255,0.05);
+}
+
+.hidden { display: none; }
+
+.admin { padding: 50px 20px; background: #07070d; }
+.admin h2 { text-align: center; margin-bottom: 20px; color: #ffcc00; }
+.order-card { background: #151526; padding: 18px; margin: 12px 0; border-radius: 14px; cursor: pointer; transition: .3s; }
+.order-card:hover { background: #1e1e36; }
+
+.modal {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: none; justify-content: center; align-items: center; z-index: 9999;
+}
+
+.modal-content {
+  background: #121224;
+  padding: 35px;
+  border-radius: 24px;
+  width: 90%; max-width: 500px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.close { float: right; cursor: pointer; font-size: 25px; }
+
+footer {
+  background: #05050a;
+  padding: 50px 20px;
+  text-align: center;
+  margin-top: 60px;
+  border-top: 1px solid rgba(255,255,255,0.02);
+}
+
+footer p { margin: 10px 0; color: rgba(255,255,255,0.6); }
+
+.language-switch {
+  display: flex; gap: 12px; justify-content: center; margin-top: 20px;
+}
+
+.language-switch button {
+  padding: 8px 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.language-switch button:hover {
+  background: white;
+  color: black;
+}
+
+@media(max-width:768px){
+  header { margin: 10px; padding: 15px; }
+  .hero h1 { font-size: 38px; }
+  .cart { width: 90%; right: 5%; bottom: 10px; }
+}
+ 
+.cart {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: linear-gradient(135deg, #111111 0%, #2a2a2a 100%); /* Dégradé noir/anthracite */
+  color: white;
+  padding: 22px;
+  border-radius: 24px; /* Bords arrondis modernes */
+  width: 330px;
+  z-index: 999;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.25); /* Ombre douce flottante */
+  border: 1px solid rgba(255, 255, 255, 0.08); /* Fin liseré élégant */
+}
+
+.cart h2 {
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 8px;
+}
+
+.cart-items {
+  max-height: 180px;
+  overflow: auto;
+  margin-bottom: 15px;
+}
+
+/* Affichage du prix total */
+.cart h3 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #eeeeee;
+  margin-bottom: 12px;
+}
+
+#total {
+  font-weight: bold;
+  color: #ffffff; 
+}
+
+
+
+.cart {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 330px;
+  padding: 22px;
+  z-index: 999;
+  border-radius: 24px;
+
+
+  background: rgba(17, 17, 17, 0.65); 
+  backdrop-filter: blur(12px);       
+  -webkit-backdrop-filter: blur(12px); 
+  
+ 
+  border: 1px solid rgba(255, 255, 255, 0.15); 
+  
+ 
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); 
+  transition: all 0.4s ease;
+}
+
+/* Effet au survol du panier */
+.cart:hover {
+  background: rgba(17, 17, 17, 0.75); 
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.cart h2 {
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 8px;
+}
+
+.cart-items {
+  max-height: 180px;
+  overflow: auto;
+  margin-bottom: 15px;
+}
+
+.cart h3 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #e0e0e0;
+  margin-bottom: 12px;
+}
+
+#total {
+  font-weight: bold;
+  color: #ffffff;
+}
+
+
+.cart button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: #ffffff; 
+  color: #111111;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+.cart button:hover {
+  background: #f0f0f0;
+  transform: scale(1.02);
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="navbar">
+<div class="logo">AURA</div>
+
+<div class="nav-links">
+<a href="#products">Produits</a>
+<a href="#tracking">Suivi</a>
+<a href="#support">Support</a>
+<a href="#checkout">Commander</a>
+<a href="#admin">Dashboard</a>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<h1>AURA PERFUMES</h1>
+<p>
+Luxury perfumes with magical Eid discounts up to 50% | 
+Parfums de luxe avec des réductions incroyables |
+عطور فاخرة بأفضل التخفيضات
+</p>
+
+<div class="language-switch">
+<button onclick="changeLang('ar')">العربية</button>
+<button onclick="changeLang('fr')">Français</button>
+<button onclick="changeLang('en')">English</button>
+</div>
+</section>
+
+<div class="banner">
+🔥 تخفيضات خيالية بمناسبة العيد تصل إلى 50% + اشري 2 وخذ الثالث مجاناً 🔥
+</div>
+
+
+
+<div class="category-buttons">
+<button onclick="filterCategory('all')">Tous</button>
+<button onclick="filterCategory('men')">Parfums Homme</button>
+<button onclick="filterCategory('women')">Parfums Femme</button>
+<button onclick="filterCategory('luxury')">Luxury Collection</button>
+</div>
+
+<section class="products">
+
+<!-- 15 PRODUCTS -->
+
+<div class="card men">
+<div class="discount">-50%</div>
+<img src="https://i.pinimg.com/736x/da/c4/e5/dac4e50af057ade875a532c9b69a68d2.jpg">
+<div class="card-content">
+<h3>Royal Oud</h3>
+<p><span class="old-price">800 DH</span><span class="price">400 DH</span></p>
+<button onclick="addToCart('Royal Oud',400)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card men">
+<img src="https://i.pinimg.com/1200x/6a/ce/04/6ace047a650e1bd60853e9d825ad95d2.jpg">
+<div class="card-content">
+<h3>Dark Night</h3>
+<p class="price">550 DH</p>
+<button onclick="addToCart('Dark Night',550)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card men">
+<img src="https://i.pinimg.com/736x/77/9d/1a/779d1ac87a842a3ebbbd3c05258cc899.jpg">
+<div class="card-content">
+<h3>Black Musk</h3>
+<p class="price">650 DH</p>
+<button onclick="addToCart('Black Musk',650)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card men">
+<img src="https://i.pinimg.com/736x/02/f7/d0/02f7d0ea00fc965f93e6dc2062699f6c.jpg">
+<div class="card-content">
+<h3>Ocean Blue</h3>
+<p class="price">490 DH</p>
+<button onclick="addToCart('Ocean Blue',490)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card men">
+<img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=800&auto=format&fit=crop">
+<div class="card-content">
+<h3>Golden Wood</h3>
+<p class="price">720 DH</p>
+<button onclick="addToCart('Golden Wood',720)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card women">
+<div class="discount">-50%</div>
+<img src="https://i.pinimg.com/1200x/89/d2/ca/89d2ca8834893fd30c2a0ee7e598fb20.jpg">
+<div class="card-content">
+<h3>Pink Flower</h3>
+<p><span class="old-price">700 DH</span><span class="price">350 DH</span></p>
+<button onclick="addToCart('Pink Flower',350)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card women">
+<img src="https://i.pinimg.com/736x/19/b6/23/19b623ddf5ad658363e6c2c1da0b4d50.jpg">
+<div class="card-content">
+<h3>Velvet Rose</h3>
+<p class="price">600 DH</p>
+<button onclick="addToCart('Velvet Rose',600)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card women">
+<img src="https://i.pinimg.com/736x/d9/3c/85/d93c8574e40a2220d2be3132e805862e.jpg">
+<div class="card-content">
+<h3>Sweet Dream</h3>
+<p class="price">480 DH</p>
+<button onclick="addToCart('Sweet Dream',480)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card women">
+<img src="https://images.unsplash.com/photo-1622618991746-fe6004db3a47?q=80&w=800&auto=format&fit=crop">
+<div class="card-content">
+<h3>Moon Light</h3>
+<p class="price">530 DH</p>
+<button onclick="addToCart('Moon Light',530)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card women">
+<img src="https://i.pinimg.com/736x/64/56/e1/6456e1536d6b1ee2006f52f220d0ff70.jpg">
+<div class="card-content">
+<h3>Diamond Kiss</h3>
+<p class="price">850 DH</p>
+<button onclick="addToCart('Diamond Kiss',850)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card luxury">
+<img src="https://i.pinimg.com/1200x/9a/12/60/9a12602d26f09c411da4bb7264fc6c2f.jpg">
+<div class="card-content">
+<h3>Imperial Gold</h3>
+<p class="price">1200 DH</p>
+<button onclick="addToCart('Imperial Gold',1200)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card luxury">
+<img src="https://i.pinimg.com/736x/5a/4a/41/5a4a41e458266a2ca298bfa89eaff79c.jpg">
+<div class="card-content">
+<h3>Luxury Velvet</h3>
+<p class="price">980 DH</p>
+<button onclick="addToCart('Luxury Velvet',980)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card luxury">
+<img src="https://i.pinimg.com/1200x/cb/b7/b2/cbb7b229543254d03d8f64b30d00a1a7.jpg">
+<div class="card-content">
+<h3>Crystal Aura</h3>
+<p class="price">1100 DH</p>
+<button onclick="addToCart('Crystal Aura',1100)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card luxury">
+<img src="https://i.pinimg.com/1200x/a8/13/ea/a813ea055bc22b1e7c19fec5aafc39a9.jpg">
+<div class="card-content">
+<h3>Arabian Night</h3>
+<p class="price">1350 DH</p>
+<button onclick="addToCart('Arabian Night',1350)">Ajouter au panier</button>
+</div>
+</div>
+
+<div class="card luxury">
+<img src="http://i.pinimg.com/736x/02/41/3c/02413c88c99572adb384f2c6c7ffc5ba.jpg">
+<div class="card-content">
+<h3>Majestic Oud</h3>
+<p class="price">1500 DH</p>
+<button onclick="addToCart('Majestic Oud',1500)">Ajouter au panier</button>
+</div>
+</div>
+
+</section>
+
+<!-- CART -->
+
+<div class="cart">
+<h2>🛒 Panier</h2>
+
+<div class="cart-items" id="cartItems"></div>
+
+<h3>Total: <span id="total">0</span> DH</h3>
+
+<button onclick="openCheckout()">
+إتمام الطلب | Checkout
+</button>
+</div>
+
+<!-- CHECKOUT -->
+
+<section class="form-section hidden" id="checkout">
+<h2>📦 تقديم طلب</h2>
+
+<input type="text" id="fullname" placeholder="الإسم الكامل">
+<input type="number" id="age" placeholder="العمر">
+<input type="text" id="city" placeholder="المدينة">
+<input type="text" id="area" placeholder="الحي أو المنطقة">
+<input type="tel" id="phone" placeholder="رقم الهاتف">
+
+<button class="submit-btn" onclick="submitOrder()">
+تأكيد الطلب
+</button>
+</section>
+
+<!-- TRACKING -->
+
+<section class="form-section" id="tracking">
+<h2>📍 تتبع طلبك</h2>
+
+<input type="text" placeholder="أدخل رقم الطلب أو إسمك">
+
+<p>
+لتتبع حالة طلبكم يرجى التواصل معنا مباشرة عبر الواتساب:
+<b>212701310306</b>
+</p>
+</section>
+
+<!-- SUPPORT -->
+
+<section class="form-section" id="support">
+<h2>🛠 الدعم والشكايات</h2>
+
+<textarea rows="5" placeholder="أكتب مشكلتك هنا..."></textarea>
+
+<p>
+إذا واجهتكم أي مشكلة يرجى التواصل معنا:
+<b>212701310306</b>
+</p>
+</section>
+
+<!-- ADMIN -->
+
+<section class="admin" id="admin">
+<h2>🔐 لوحة التحكم</h2>
+
+<div id="ordersList"></div>
+</section>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+
+<div id="modalData"></div>
+
+</div>
+</div>
+
+<footer>
+<p>🚚 التوصيل مجاني لجميع المدن المغربية والدفع عند الاستلام COD</p>
+
+<p>Projet: hind Zaghar</p>
+
+<p>©️ 2026 جميع الحقوق محفوظة لـ hind Zaghar</p>
+</footer>
+
+<script>
+
+let cart = [];
+
+function addToCart(name,price){
+
+cart.push({name,price});
+
+updateCart();
+
+}
+
+function updateCart(){
+
+let cartItems = document.getElementById('cartItems');
+let total = document.getElementById('total');
+
+cartItems.innerHTML='';
+
+let sum = 0;
+
+cart.forEach(item=>{
+
+sum += item.price;
+
+cartItems.innerHTML += `
+<p>
+${item.name} - ${item.price} DH
+</p>
+`;
+
+});
+
+total.innerText = sum;
+
+}
+
+function openCheckout(){
+
+if(cart.length===0){
+
+alert("Votre panier est vide");
+
+return;
+
+}
+
+document.getElementById('checkout').classList.remove('hidden');
+
+window.location.href="#checkout";
+
+}
+
+function submitOrder(){
+
+let fullname=document.getElementById('fullname').value;
+let age=document.getElementById('age').value;
+let city=document.getElementById('city').value;
+let area=document.getElementById('area').value;
+let phone=document.getElementById('phone').value;
+
+if(!fullname || !age || !city || !area || !phone){
+
+alert("يرجى ملء جميع المعلومات");
+
+return;
+
+}
+
+let order = {
+
+fullname,
+age,
+city,
+area,
+phone,
+products:cart
+
+};
+
+let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+orders.push(order);
+
+localStorage.setItem('orders',JSON.stringify(orders));
+
+loadOrders();
+
+alert("✅ تمت العملية بنجاح! جاري تحويلك لتأكيد الطلب");
+
+let message = `
+طلب جديد من AURA
+
+الاسم: ${fullname}
+العمر: ${age}
+المدينة: ${city}
+الحي: ${area}
+الهاتف: ${phone}
+
+المنتجات:
+${cart.map(i=>`${i.name} - ${i.price}DH`).join('\n')}
+`;
+
+window.open(`https://wa.me/212701310306?text=${encodeURIComponent(message)}`,'_blank');
+
+cart=[];
+
+updateCart();
+
+document.getElementById('checkout').classList.add('hidden');
+
+}
+
+function loadOrders(){
+
+let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+let list = document.getElementById('ordersList');
+
+list.innerHTML='';
+
+orders.forEach((order,index)=>{
+
+list.innerHTML += `
+<div class="order-card" onclick="showDetails(${index})">
+${order.fullname}
+</div>
+`;
+
+});
+
+}
+
+function showDetails(index){
+
+let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+let order = orders[index];
+
+document.getElementById('modal').style.display='flex';
+
+document.getElementById('modalData').innerHTML = `
+<h2>${order.fullname}</h2>
+
+<p><b>Age:</b> ${order.age}</p>
+<p><b>Ville:</b> ${order.city}</p>
+<p><b>Quartier:</b> ${order.area}</p>
+<p><b>Téléphone:</b> ${order.phone}</p>
+
+<h3>Produits:</h3>
+
+${order.products.map(p=>`<p>${p.name} - ${p.price} DH</p>`).join('')}
+`;
+
+}
+
+function closeModal(){
+
+document.getElementById('modal').style.display='none';
+
+}
+
+function filterCategory(category){
+
+let cards = document.querySelectorAll('.card');
+
+cards.forEach(card=>{
+
+if(category==='all'){
+
+card.style.display='block';
+
+}else{
+
+if(card.classList.contains(category)){
+
+card.style.display='block';
+
+}else{
+
+card.style.display='none';
+
+}
+
+}
+
+});
+
+}
+
+function changeLang(lang){
+
+if(lang==='ar'){
+
+alert("تم تغيير اللغة للعربية");
+
+}
+
+if(lang==='fr'){
+
+alert("Langue changée en Français");
+
+}
+
+if(lang==='en'){
+
+alert("Language changed to English");
+
+}
+
+}
+
+loadOrders();
+
+</script>
+
+</body>
+</html>
